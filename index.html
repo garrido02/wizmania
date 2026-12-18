@@ -25,11 +25,6 @@
     }
 
     .card {
-        display: block !important;
-        position: relative;
-        z-index: 10;
-        visibility: visible !important;
-        opacity: 1 !important;
         width: 90%;
         max-width: 500px;
         padding: 45px 30px;
@@ -124,4 +119,141 @@
     }
 
     .reset {
-      
+        margin-top: 25px;
+        background: transparent;
+        color: #a99bc6;
+        text-decoration: underline;
+        font-size: 13px;
+    }
+
+    .footer {
+        margin-top: 25px;
+        color: #bfb6d6;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    @media (max-width: 480px) {
+        .card {
+            padding: 30px 20px;
+        }
+
+        h1 {
+            font-size: 27px;
+        }
+
+        .counter {
+            font-size: 90px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="wizard">🧙‍♂️</div>
+
+    <div class="label">
+        The Magical Obsession Tracker
+    </div>
+
+    <h1>
+        Alex's <span class="wiz">Wiz</span><br>
+        Addiction Counter
+    </h1>
+
+    <p class="subtitle">
+        Another vulnerability, another spell cast.
+    </p>
+
+    <div class="counter" id="counter">
+        0
+    </div>
+
+    <div class="label">
+        Wiz Moments Recorded
+    </div>
+
+    <div class="buttons">
+
+        <button class="minus" onclick="decrease()">
+            −1
+        </button>
+
+        <button class="add" onclick="increase()">
+            ⚡ Another Wiz Moment +1
+        </button>
+
+    </div>
+
+    <button class="reset" onclick="resetCounter()">
+        Reset the Magic
+    </button>
+
+    <div class="footer">
+        🔮 Your counter is saved automatically.<br>
+        May your findings be critical and your coffee strong.
+    </div>
+
+</div>
+
+<script>
+
+    const STORAGE_KEY = "alexWizCounter";
+
+    let counter = 0;
+
+    // Load saved counter
+    try {
+        const saved = Number(localStorage.getItem(STORAGE_KEY));
+
+        if (Number.isSafeInteger(saved) && saved >= 0) {
+            counter = saved;
+        }
+    } catch (error) {
+        console.warn("Local storage unavailable", error);
+    }
+
+    function updateDisplay() {
+        document.getElementById("counter").textContent = counter;
+    }
+
+    function saveCounter() {
+        try {
+            localStorage.setItem(STORAGE_KEY, counter);
+        } catch (error) {
+            console.warn("Could not save counter", error);
+        }
+
+        updateDisplay();
+    }
+
+    function increase() {
+        if (counter < Number.MAX_SAFE_INTEGER) {
+            counter++;
+            saveCounter();
+        }
+    }
+
+    function decrease() {
+        if (counter > 0) {
+            counter--;
+            saveCounter();
+        }
+    }
+
+    function resetCounter() {
+        if (confirm("Reset Alex's Wiz addiction counter?")) {
+            counter = 0;
+            saveCounter();
+        }
+    }
+
+    updateDisplay();
+
+</script>
+
+</body>
+</html>
