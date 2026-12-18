@@ -1,259 +1,478 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Alex's Wiz Addiction Counter</title>
+    <title>Alex's Wiz Addiction Counter</title>
 
-<style>
-    * {
-        box-sizing: border-box;
-    }
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    body {
-        margin: 0;
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-family: Arial, sans-serif;
-        color: white;
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
 
-        background:
-            radial-gradient(circle at 50% 20%, #5430a2, #1b123d 45%, #090b1b);
-    }
+            font-family: Arial, sans-serif;
+            color: white;
 
-    .card {
-        width: 90%;
-        max-width: 500px;
-        padding: 45px 30px;
-        text-align: center;
+            background: radial-gradient(
+                circle at 50% 20%,
+                #5430a2,
+                #1b123d 45%,
+                #090b1b
+            );
+        }
 
-        background: rgba(23, 19, 44, 0.92);
-        border: 1px solid #a88af8;
-        border-radius: 25px;
-
-        box-shadow:
-            0 20px 80px rgba(0, 0, 0, 0.5),
-            0 0 60px rgba(122, 64, 255, 0.2);
-    }
-
-    .wizard {
-        font-size: 75px;
-        margin-bottom: 15px;
-    }
-
-    h1 {
-        font-size: 32px;
-        margin-bottom: 15px;
-    }
-
-    .wiz {
-        color: #b9a1ff;
-    }
-
-    .subtitle {
-        color: #bfb6d6;
-        margin-bottom: 30px;
-    }
-
-    .counter {
-        font-size: 120px;
-        font-weight: bold;
-        margin: 20px 0;
-
-        background: linear-gradient(
-            135deg,
-            #ffffff,
-            #c49aff,
-            #7de4ff
-        );
-
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-    }
-
-    .label {
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 3px;
-        color: #c3b3ef;
-    }
-
-    .buttons {
-        display: flex;
-        gap: 12px;
-        margin-top: 35px;
-    }
-
-    button {
-        border: none;
-        border-radius: 14px;
-        padding: 17px;
-        font-size: 16px;
-        font-weight: bold;
-        cursor: pointer;
-        transition: 0.2s;
-    }
-
-    button:hover {
-        transform: translateY(-3px);
-        filter: brightness(1.15);
-    }
-
-    .add {
-        flex: 1;
-        color: white;
-        background: linear-gradient(
-            110deg,
-            #9658ff,
-            #5a9aff
-        );
-    }
-
-    .minus {
-        background: #342b50;
-        color: white;
-    }
-
-    .reset {
-        margin-top: 25px;
-        background: transparent;
-        color: #a99bc6;
-        text-decoration: underline;
-        font-size: 13px;
-    }
-
-    .footer {
-        margin-top: 25px;
-        color: #bfb6d6;
-        font-size: 12px;
-        line-height: 1.7;
-    }
-
-    @media (max-width: 480px) {
         .card {
-            padding: 30px 20px;
+            width: 100%;
+            max-width: 520px;
+            padding: 40px 30px;
+            text-align: center;
+
+            background: rgba(23, 19, 44, 0.95);
+            border: 1px solid #a88af8;
+            border-radius: 25px;
+
+            box-shadow:
+                0 20px 80px rgba(0, 0, 0, 0.5),
+                0 0 60px rgba(122, 64, 255, 0.2);
+        }
+
+        .wizard {
+            font-size: 75px;
+            margin-bottom: 15px;
         }
 
         h1 {
-            font-size: 27px;
+            font-size: 32px;
+            line-height: 1.2;
+        }
+
+        .wiz {
+            color: #b9a1ff;
+        }
+
+        .subtitle {
+            color: #bfb6d6;
+            margin-bottom: 30px;
+        }
+
+        .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #c3b3ef;
         }
 
         .counter {
-            font-size: 90px;
+            font-size: 110px;
+            font-weight: bold;
+            margin: 20px 0;
+
+            background: linear-gradient(
+                135deg,
+                #ffffff,
+                #c49aff,
+                #7de4ff
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
-    }
-</style>
+
+        .date {
+            font-size: 13px;
+            color: #bfb6d6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 35px;
+        }
+
+        button {
+            border: none;
+            border-radius: 14px;
+            padding: 17px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.15);
+        }
+
+        .add {
+            flex: 1;
+            color: white;
+
+            background: linear-gradient(
+                110deg,
+                #9658ff,
+                #5a9aff
+            );
+        }
+
+        .minus {
+            background: #342b50;
+            color: white;
+        }
+
+        .highscore {
+            margin-top: 35px;
+            padding: 25px;
+
+            background: rgba(90, 60, 150, 0.25);
+            border: 1px solid #7860ad;
+            border-radius: 18px;
+        }
+
+        .highscore-number {
+            font-size: 45px;
+            font-weight: bold;
+            color: #ffd86b;
+            margin: 15px 0;
+        }
+
+        .record-date {
+            font-size: 13px;
+            color: #bfb6d6;
+        }
+
+        .reset {
+            margin-top: 25px;
+            background: transparent;
+            color: #a99bc6;
+            text-decoration: underline;
+            font-size: 13px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #bfb6d6;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .counter {
+                font-size: 85px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="card">
+    <div class="card">
 
-    <div class="wizard">🧙‍♂️</div>
+        <div class="wizard">🧙‍♂️</div>
 
-    <div class="label">
-        The Magical Obsession Tracker
-    </div>
+        <div class="label">
+            The Magical Obsession Tracker
+        </div>
 
-    <h1>
-        Alex's <span class="wiz">Wiz</span><br>
-        Addiction Counter
-    </h1>
+        <h1>
+            Alex's <span class="wiz">Wiz</span><br>
+            Addiction Counter
+        </h1>
 
-    <p class="subtitle">
-        Another vulnerability, another spell cast.
-    </p>
+        <p class="subtitle">
+            Another vulnerability, another spell cast.
+        </p>
 
-    <div class="counter" id="counter">
-        0
-    </div>
+        <div class="label">
+            ⚡ Today's Wiz Moments
+        </div>
 
-    <div class="label">
-        Wiz Moments Recorded
-    </div>
+        <div class="counter" id="counter">
+            0
+        </div>
 
-    <div class="buttons">
+        <div class="date" id="currentDate"></div>
 
-        <button class="minus" onclick="decrease()">
-            −1
+        <div class="buttons">
+
+            <button class="minus" onclick="decrease()">
+                −1
+            </button>
+
+            <button class="add" onclick="increase()">
+                ⚡ Another Wiz Moment +1
+            </button>
+
+        </div>
+
+        <div class="highscore">
+
+            <div class="label">
+                🏆 All-Time Daily High Score
+            </div>
+
+            <div class="highscore-number" id="highScore">
+                0
+            </div>
+
+            <div class="record-date" id="recordDate">
+                No record yet
+            </div>
+
+        </div>
+
+        <button class="reset" onclick="resetCounter()">
+            Reset Today's Counter
         </button>
 
-        <button class="add" onclick="increase()">
-            ⚡ Another Wiz Moment +1
-        </button>
+        <div class="footer">
+            🔮 Daily reset at midnight (Lisbon time).<br>
+            Your magical records are saved automatically.
+        </div>
 
     </div>
 
-    <button class="reset" onclick="resetCounter()">
-        Reset the Magic
-    </button>
+    <script>
 
-    <div class="footer">
-        🔮 Your counter is saved automatically.<br>
-        May your findings be critical and your coffee strong.
-    </div>
+        // ====================================
+        // CONFIGURATION
+        // ====================================
 
-</div>
+        const STORAGE_KEY = "alexWizDailyCounter";
+        const TIMEZONE = "Europe/Lisbon";
 
-<script>
+        // ====================================
+        // GET CURRENT DATE IN PORTUGAL
+        // ====================================
 
-    const STORAGE_KEY = "alexWizCounter";
+        function getToday() {
 
-    let counter = 0;
+            const parts = new Intl.DateTimeFormat("en-GB", {
+                timeZone: TIMEZONE,
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit"
+            }).formatToParts(new Date());
 
-    // Load saved counter
-    try {
-        const saved = Number(localStorage.getItem(STORAGE_KEY));
+            const values = Object.fromEntries(
+                parts.map(part => [part.type, part.value])
+            );
 
-        if (Number.isSafeInteger(saved) && saved >= 0) {
-            counter = saved;
-        }
-    } catch (error) {
-        console.warn("Local storage unavailable", error);
-    }
-
-    function updateDisplay() {
-        document.getElementById("counter").textContent = counter;
-    }
-
-    function saveCounter() {
-        try {
-            localStorage.setItem(STORAGE_KEY, counter);
-        } catch (error) {
-            console.warn("Could not save counter", error);
+            return `${values.year}-${values.month}-${values.day}`;
         }
 
+        // ====================================
+        // DEFAULT DATA
+        // ====================================
+
+        let data = {
+            date: getToday(),
+            counter: 0,
+            highScore: 0,
+            recordDate: null
+        };
+
+        // ====================================
+        // LOAD SAVED DATA
+        // ====================================
+
+        function loadData() {
+
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+
+                    if (
+                        parsed &&
+                        typeof parsed.date === "string" &&
+                        Number.isSafeInteger(parsed.counter) &&
+                        parsed.counter >= 0 &&
+                        Number.isSafeInteger(parsed.highScore) &&
+                        parsed.highScore >= 0
+                    ) {
+                        data = {
+                            date: parsed.date,
+                            counter: parsed.counter,
+                            highScore: parsed.highScore,
+                            recordDate: parsed.recordDate || null
+                        };
+                    }
+                }
+            } catch (error) {
+                console.warn("Could not load saved data", error);
+            }
+
+            checkDailyReset();
+        }
+
+        // ====================================
+        // SAVE DATA
+        // ====================================
+
+        function saveData() {
+
+            try {
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(data)
+                );
+            } catch (error) {
+                console.warn("Could not save data", error);
+            }
+
+        }
+
+        // ====================================
+        // DAILY RESET
+        // ====================================
+
+        function checkDailyReset() {
+
+            const today = getToday();
+
+            if (data.date !== today) {
+
+                data.counter = 0;
+                data.date = today;
+
+                saveData();
+            }
+
+        }
+
+        // ====================================
+        // UPDATE DISPLAY
+        // ====================================
+
+        function updateDisplay() {
+
+            checkDailyReset();
+
+            document.getElementById("counter").textContent =
+                data.counter.toLocaleString();
+
+            document.getElementById("highScore").textContent =
+                data.highScore.toLocaleString();
+
+            document.getElementById("currentDate").textContent =
+                data.date;
+
+            document.getElementById("recordDate").textContent =
+                data.recordDate
+                    ? "Record achieved on " + data.recordDate
+                    : "No record yet";
+
+        }
+
+        // ====================================
+        // INCREASE COUNTER
+        // ====================================
+
+        function increase() {
+
+            checkDailyReset();
+
+            if (data.counter >= Number.MAX_SAFE_INTEGER) {
+                return;
+            }
+
+            data.counter++;
+
+            if (data.counter > data.highScore) {
+
+                data.highScore = data.counter;
+                data.recordDate = data.date;
+
+            }
+
+            saveData();
+            updateDisplay();
+
+        }
+
+        // ====================================
+        // DECREASE COUNTER
+        // ====================================
+
+        function decrease() {
+
+            checkDailyReset();
+
+            if (data.counter > 0) {
+                data.counter--;
+            }
+
+            saveData();
+            updateDisplay();
+
+        }
+
+        // ====================================
+        // MANUAL RESET
+        // ====================================
+
+        function resetCounter() {
+
+            if (confirm("Reset today's Wiz counter?")) {
+
+                checkDailyReset();
+
+                data.counter = 0;
+
+                // High Score remains untouched
+
+                saveData();
+                updateDisplay();
+
+            }
+
+        }
+
+        // ====================================
+        // AUTOMATIC DAILY CHECK
+        // ====================================
+
+        // Check every 15 seconds
+        setInterval(updateDisplay, 15000);
+
+        // Check when returning to the page
+        document.addEventListener("visibilitychange", function () {
+
+            if (!document.hidden) {
+                updateDisplay();
+            }
+
+        });
+
+        // ====================================
+        // INITIALIZE
+        // ====================================
+
+        loadData();
         updateDisplay();
-    }
 
-    function increase() {
-        if (counter < Number.MAX_SAFE_INTEGER) {
-            counter++;
-            saveCounter();
-        }
-    }
-
-    function decrease() {
-        if (counter > 0) {
-            counter--;
-            saveCounter();
-        }
-    }
-
-    function resetCounter() {
-        if (confirm("Reset Alex's Wiz addiction counter?")) {
-            counter = 0;
-            saveCounter();
-        }
-    }
-
-    updateDisplay();
-
-</script>
+    </script>
 
 </body>
 </html>
